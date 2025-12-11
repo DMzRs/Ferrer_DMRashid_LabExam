@@ -4,12 +4,12 @@ session_start();
 $message = "";
 
 if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['signup'])) {
-    $username = $_POST['username'];
+    $fullname = $_POST['fullname'];
     $email = $_POST['email'];
+    $username = $_POST['username'];
     $password = $_POST['password'];
-    $phonenumber = $_POST['number'];
 
-    if(!empty($username) && !empty($email) && !empty($password) && !empty($phonenumber)) {
+    if(!empty($fullname) && !empty($email) && !empty($username) && !empty($password)) {
         $message = "Account created successfully! You can now log in.";
     } else {
         $message = "Please fill in all fields.";
@@ -62,10 +62,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['signup'])) {
         </div>
         <div class="form_container">
           <form method="POST" action="">
+            <input type="text" name="fullname" class="fullname" placeholder="Full Name" required>
+            <input type="email" name="email" class="email" placeholder="Email" required>
             <input type="text" name="username" class="username" placeholder="Username" required>
-            <input type="text" name="email" class="email" placeholder="Email" required>
             <input type="password" name="password" class="password" placeholder="Password" required>
-            <input type="text" name="number" class="number" placeholder="Phone Number" required>
             <button type="submit" name="signup" style="color: white;">SIGN UP</button>
           </form>
           <?php if (!empty($message)) { ?>
